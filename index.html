@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy-Paste Helper</title>
+
+  <style>
+    body {
+      max-width: 680px;
+      margin: 40px auto;
+      font-family: Arial, sans-serif;
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      font-size: 15px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 8px 14px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Copy-Paste Helper</h2>
+
+  <textarea id="box" placeholder="Write something here..."></textarea>
+  <br><br>
+
+  <button id="btnCopy">Copy Text</button>
+  <button id="btnPaste">Paste Text</button>
+
+  <div id="status"></div>
+
+
+<script>
+  const area = document.getElementById("box");
+  const msg = document.getElementById("status");
+
+  function showMessage(text, color = "green") {
+      msg.textContent = text;
+      msg.style.color = color;
+      setTimeout(() => msg.textContent = "", 1500);
+  }
+
+  document.getElementById("btnCopy").onclick = async function () {
+      try {
+          await navigator.clipboard.writeText(area.value);
+          showMessage("Copied!");
+      } catch (err) {
+          showMessage("Copy failed.", "red");
+      }
+  };
+
+  document.getElementById("btnPaste").onclick = async function () {
+      try {
+          const text = await navigator.clipboard.readText();
+          area.value = text;
+          showMessage("Pasted!");
+      } catch (err) {
+          showMessage("Paste blocked by browser.", "red");
+      }
+  };
+</script>
+
+</body>
+</html>
